@@ -1,25 +1,10 @@
-const data = {};
+module.exports = function handler(req, res) {
+  const app = req.query.app;
 
-export default function handler(req, res) {
-  const { app } = req.query;
-  
   if (!app) {
-    return res.status(400).json({ error: 'need app name' });
+    return res.status(200).json({ message: 'screentime tracker is running' });
   }
 
-  if (req.method === 'GET' && req.url.includes('/api/toggle')) {
-    const now = new Date().toISOString();
-    
-    if (!data[app]) {
-      data[app] = { status: 'closed', logs: [] };
-    }
-
-    const newStatus = data[app].status === 'closed' ? 'open' : 'closed';
-    data[app].status = newStatus;
-    data[app].logs.push({ status: newStatus, time: now });
-
-    return res.json({ app, status: newStatus, time: now });
-  }
-
-  return res.json({ apps: data });
-}
+  const now = new Date().toISOString();
+  return res.status(200).json({ app: app, status: 'open', time: now });
+};
